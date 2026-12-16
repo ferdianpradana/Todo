@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+/src/generated/prisma
+
+# env asli jangan di-commit, contoh boleh
+.env
+.env.*
+!.env*.example

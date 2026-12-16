@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Design token — lihat docs/SPEC.md bagian 5. Pakai kelas semantik (bg-surface, text-muted, ...),
+   jangan warna Tailwind mentah. */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --sidebar: #f3f2ef;
+  --hover: #ebe9e5;
+  --border: #e2e0db;
+  --text: #1c1b19;
+  --muted: #6b6862;
+  --subtle: #9a968e;
+  --accent: #2f6f4f;
+  --accent-hover: #255a40;
+  --accent-soft: #e3eee7;
+  --accent-fg: #ffffff;
+  --danger: #b42318;
+  --danger-soft: #fbe9e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --surface: #1d1c1b;
+    --sidebar: #121211;
+    --hover: #2a2927;
+    --border: #2f2e2b;
+    --text: #ecebe8;
+    --muted: #a8a49c;
+    --subtle: #77736c;
+    --accent: #5fae86;
+    --accent-hover: #74c19a;
+    --accent-soft: #1f3329;
+    --accent-fg: #0f1a14;
+    --danger: #f0786c;
+    --danger-soft: #3a1d1a;
+  }
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --color-hover: var(--hover);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+}
