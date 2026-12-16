@@ -8,6 +8,7 @@ Monorepo sederhana, dua bagian:
 | [Client/](Client/) | Frontend — React + Vite + Tailwind v4 + TanStack Query | [Client/CLAUDE.md](Client/CLAUDE.md), [Client/docs/SPEC.md](Client/docs/SPEC.md) |
 
 Sebelum mengerjakan salah satu bagian, **baca CLAUDE.md dan docs/SPEC.md di folder itu**.
+Arsitektur & langkah deploy ke VPS ada di [DEPLOY.md](DEPLOY.md).
 
 ## Konsep aplikasi
 Alurnya **project dulu**: user bikin project (mis. "Onlimo") → masuk ke project → catat apa saja
