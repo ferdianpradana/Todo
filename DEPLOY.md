@@ -2,6 +2,10 @@
 
 > Dokumen arsitektur deploy. Detail fitur ada di `Server/docs/SPEC.md` dan `Client/docs/SPEC.md`.
 
+**Live**: https://todo.ferdiandev.com (production) · https://staging.todo.ferdiandev.com (staging)
+VPS: `202.155.13.172` (root, Ubuntu 24.04). Kode di VPS: `/opt/todo-app` (git pull dari GitHub,
+repo private pakai deploy key).
+
 ## 1. Infrastruktur
 
 Satu VPS (Ubuntu 24.04, root) jalanin staging **dan** production sekaligus, dibedakan lewat
@@ -50,12 +54,12 @@ pm2 restart todo-api-production todo-api-staging
 
 cd ../Client
 npm ci
-cp .env.production.vps .env.production && npm run build && rsync -a --delete dist/ /var/www/todo/production/
-cp .env.staging.vps .env.staging && npm run build:staging && rsync -a --delete dist/ /var/www/todo/staging/
+npm run build && rsync -a --delete dist/ /var/www/todo/production/
+npm run build:staging && rsync -a --delete dist/ /var/www/todo/staging/
 ```
 
-(`.env.production.vps` / `.env.staging.vps` = salinan env Client khusus VPS yang disimpan di
-luar git, lihat langkah setup di percakapan deploy pertama.)
+`Client/.env.production` & `Client/.env.staging` di VPS dibuat manual sekali (isinya
+`VITE_API_URL` ke domain asli), digitignore jadi `git pull` tidak pernah menimpanya.
 
 ## 4. Data
 
@@ -63,7 +67,15 @@ Data awal dipindah dari database development lokal (`todo_app`) ke `todo_app_pro
 lewat `pg_dump` (lokal) → upload dump → `psql`/`pg_restore` di VPS. Setelah itu, `todo_app` lokal
 dan `todo_app_production` di VPS **terpisah** — tidak ada sinkronisasi otomatis.
 
-## 5. Belum dikerjakan
+## 5. Troubleshooting
+
+- **Certbot/curl timeout ke Let's Encrypt** (`ReadTimeout host='acme-v02.api.letsencrypt.org'`):
+  VPS ini punya IPv6 yang ke-advertise tapi nggak ke-route (AAAA ada, konek timeout), sementara
+  IPv4 normal. Fix: di `/etc/gai.conf` uncomment baris `precedence ::ffff:0:0/96  100` supaya
+  resolver OS prioritaskan IPv4. Cek dulu dengan `curl -6 https://acme-v02.api.letsencrypt.org/directory`
+  (timeout = ini penyebabnya) vs `curl -4 ...` (harus 200).
+
+## 6. Belum dikerjakan
 
 - CI/CD otomatis (saat ini deploy manual lewat SSH)
 - Backup otomatis database production
